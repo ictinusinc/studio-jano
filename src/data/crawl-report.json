@@ -1,0 +1,15 @@
+{
+  "source": "https://studiojano.ca",
+  "crawledPages": 179,
+  "discoveredPages": 179,
+  "assets": 648,
+  "failures": [
+    {
+      "type": "asset",
+      "url": "https://studiojano.ca/favicon.ico",
+      "path": "/favicon.ico",
+      "optional": true,
+      "error": "HTTP 404"
+    }
+  ]
+}

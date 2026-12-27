@@ -1,0 +1,6 @@
+---
+interface Props { html: string }
+const { html } = Astro.props;
+---
+<!-- Original mobile navbar and desktop navigation, including active menu classes. -->
+<Fragment set:html={html} />

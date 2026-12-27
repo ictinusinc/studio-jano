@@ -1,0 +1,6 @@
+---
+interface Props { html: string }
+const { html } = Astro.props;
+---
+<!-- The original theme has no visible footer; this contains the original end-of-body scripts. -->
+<Fragment set:html={html} />

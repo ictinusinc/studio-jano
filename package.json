@@ -1,0 +1,15 @@
+{
+  "name": "studio-jano",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "crawl": "node scripts/crawl.mjs",
+    "dev": "astro dev",
+    "build": "astro build && node scripts/verify.mjs",
+    "preview": "astro preview",
+    "migrate": "npm run crawl && npm run build",
+    "test": "node --test scripts/crawl.test.mjs"
+  },
+  "engines": { "node": ">=22.12.0" },
+  "dependencies": { "astro": "^7.5.0", "cheerio": "^1.1.2" }
+}

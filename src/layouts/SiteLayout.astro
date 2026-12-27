@@ -1,0 +1,21 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+interface Props {
+  head: string;
+  header: string;
+  footer: string;
+  htmlAttributes: Record<string, string>;
+  bodyAttributes: Record<string, string>;
+}
+const { head, header, footer, htmlAttributes, bodyAttributes } = Astro.props;
+---
+<!doctype html>
+<html {...htmlAttributes}>
+  <head><Fragment set:html={head} /></head>
+  <body {...bodyAttributes}>
+    <Header html={header} />
+    <slot />
+    <Footer html={footer} />
+  </body>
+</html>

@@ -1,0 +1,16 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import snapshot from '../data/site.json';
+
+export function getStaticPaths() {
+  if (!snapshot.pages.length) throw new Error('No pages imported. Run npm run crawl first.');
+  return snapshot.pages.map((page) => ({
+    params: { path: page.path === '/' ? undefined : page.path.replace(/^\/|\/$/g, '') },
+    props: { page, header: snapshot.headers[page.header], footer: snapshot.footers[page.footer] },
+  }));
+}
+const { page, header, footer } = Astro.props;
+---
+<SiteLayout head={page.head} header={header} footer={footer} htmlAttributes={page.htmlAttributes} bodyAttributes={page.bodyAttributes}>
+  <Fragment set:html={page.content} />
+</SiteLayout>
