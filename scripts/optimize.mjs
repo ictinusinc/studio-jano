@@ -2,6 +2,7 @@ import { readFile, writeFile, mkdir, stat } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { load } from 'cheerio';
 import sharp from 'sharp';
+import { localizeSite } from './localize.mjs';
 
 const origin = 'https://studiojano.ca';
 const { pages } = JSON.parse(await readFile('src/data/site.json', 'utf8'));
@@ -10,7 +11,7 @@ const artworks = new Map();
 const descriptions = new Map([
   ['/', 'Explore Studio Jano’s paintings, including landscapes, cityscapes, abstract works and models. Browse the gallery or explore by theme.'],
   ['/themes/', 'Browse Studio Jano paintings by theme: landscapes, cityscapes, abstract works and models.'],
-  ['/about-the-artist/', 'Read the Studio Jano artist’s statement in English and French and explore awards, shows and exhibitions.'],
+  ['/about-the-artist/', 'Read the Studio Jano artist’s statement and explore awards, shows and exhibitions.'],
   ['/contact/', 'Contact Studio Jano by email to ask about the paintings or arrange a private studio visit. Find Studio Jano on Instagram.'],
 ]);
 
@@ -146,7 +147,7 @@ for (const { path } of pages) {
     url: origin + '/',
   } : null;
   $('link[href*="fonts.googleapis.com"]').attr('href', (_, href) => href + '&display=swap');
-  $('link[href*="bundle.css"]').attr('href', (_, href) => href.split('?')[0] + '?v=2.11');
+  $('link[href*="bundle.css"]').attr('href', (_, href) => href.split('?')[0] + '?v=2.14');
   $('link[href*="fontawesome"], #global-styles-inline-css, script').remove();
   if (structuredData) {
     const json = JSON.stringify(structuredData).replaceAll('<', '\\u003c');
@@ -155,6 +156,10 @@ for (const { path } of pages) {
   $('body').append('<script src="/menu.js?v=2" defer></script>');
   $('.hamburger').replaceWith('<button type="button" class="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><span class="bar1"></span><span class="bar2"></span><span class="bar3"></span></button>');
   $('nav.main__nav').attr('id', 'navigation');
+  // Use the Works grid on every page, including the copies generated for each theme.
+  $('.main-container .content')
+    .removeClass('offset-lg-2').addClass('offset-lg-1')
+    .parent('.row').addClass('justify-content-center');
   $('nav a[href="' + path + '"]').attr('aria-current', 'page');
   if (path.startsWith('/theme/')) highlightThemes($);
   $('.logo img').attr('alt', 'Studio Jano');
@@ -163,6 +168,9 @@ for (const { path } of pages) {
     setPaintingNavigation($, works, works.indexOf(path), painting => painting);
   }
   if (artwork) {
+    const details = $('.info-card').parent();
+    details.attr('class', 'painting-details');
+    $('.painting__description').before(details);
     const heading = $('.painting__title');
     if (artwork.title) {
       heading.replaceWith($('<h1 class="painting__title h2">').text(artwork.title));
@@ -209,3 +217,5 @@ for (const { path } of pages.filter(page => page.path.startsWith('/theme/'))) {
   }
   await writeFile(galleryFile, gallery.html());
 }
+
+await localizeSite();

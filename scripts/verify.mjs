@@ -7,6 +7,7 @@ const knownRoutes = new Set(snapshot.pages.map(p => p.path));
 for await (const file of glob('theme/*/painting/*/index.html', { cwd: root })) {
   knownRoutes.add('/' + file.slice(0, -'index.html'.length));
 }
+for (const path of [...knownRoutes]) knownRoutes.add('/fr' + path);
 const failures = [];
 for (const route of knownRoutes) {
   const file = resolve(root, '.' + route, 'index.html');
@@ -15,6 +16,15 @@ for (const route of knownRoutes) {
   catch { failures.push('Missing page: ' + route); continue; }
   const $ = load(html);
   if ($('.mobile-navbar').length !== 1 || $('nav.main__nav').length !== 1) failures.push('Invalid shared navigation: ' + route);
+  const french = route.startsWith('/fr/');
+  const otherLanguage = french ? route.slice(3) : '/fr' + route;
+  if ($('html').attr('lang') !== (french ? 'fr' : 'en') ||
+      $('.language-switch').length !== 1 ||
+      $('.language-switch').attr('href') !== otherLanguage ||
+      $('nav .menu a, .painting-nav a, .painting-thumb a').toArray()
+        .some(link => link.attribs.href.startsWith('/fr/') !== french)) {
+    failures.push('Invalid language navigation: ' + route);
+  }
   const candidates = [];
   $('a[href], area[href], link[href], [src], [poster], [data-src], [data-srcset], [srcset]').each((_, el) => {
     const node = $(el);

@@ -92,6 +92,20 @@ nav li a{
     padding:1px 0;
     margin:8px 0
 }
+nav .language-switch {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 12px;
+    font: 700 14px 'Rubik', sans-serif;
+    min-width: 44px;
+    min-height: 44px;
+    color: inherit;
+}
+nav .language-switch:hover, nav .language-switch:focus-visible {
+    color: inherit;
+    text-decoration: underline;
+}
 nav li.current-menu-item a{
     border-bottom:3px solid #f8b304
 }
@@ -198,8 +212,10 @@ nav li a:hover{
     margin:0
 }
 .info-card{
-    position:relative;
-    margin-top:10px
+    margin-bottom:25px
+}
+.painting-details .painting__title{
+    margin-top:0
 }
 
 .painting-nav {
@@ -289,9 +305,13 @@ nav li a:hover{
         z-index:60
     }
     .navee{
-        position:fixed;
-        top:100px;
+        position:absolute;
+        top:50px;
+        right:15px;
         z-index:60
+    }
+    nav .language-switch {
+        justify-content: flex-end;
     }
     nav .logo img{
         width:120px;
@@ -304,10 +324,21 @@ nav li a:hover{
         font-weight:900;
         padding:5px 0
     }
-    .info-card{
-        position:fixed;
-        margin-top:140px;
-        max-width:200px
+}
+@media (min-width: 1200px) {
+    .painting-details {
+        position: absolute;
+        top: 0;
+        left: 100%;
+        padding-left: 15px;
+    }
+    .info-card {
+        position: fixed;
+        margin-top: 140px;
+        max-width: 200px;
+    }
+    .painting-details .painting__title {
+        margin-top: 15px;
     }
 }
 
