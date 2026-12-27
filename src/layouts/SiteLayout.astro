@@ -12,7 +12,66 @@ const { head, header, footer, htmlAttributes, bodyAttributes } = Astro.props;
 ---
 <!doctype html>
 <html {...htmlAttributes}>
-  <head><Fragment set:html={head} /></head>
+  <head>
+    <Fragment set:html={head} />
+    <style is:inline media="(prefers-color-scheme: dark)">
+      :root {
+        color-scheme: dark;
+        --surface: #181818;
+        --text: #ededed;
+        --accent: #ffc247;
+      }
+
+      body,
+      .painting-nav .painting-np {
+        background-color: var(--surface);
+        color: var(--text);
+      }
+
+      .mobile-navbar {
+        background-color: rgb(24 24 24 / 95%);
+      }
+
+      .bar1, .bar2, .bar3 {
+        background-color: var(--text);
+      }
+
+      .mobile-nabar__logo, nav .logo img {
+        filter: invert(1);
+      }
+
+      @media (max-width: 767.98px) {
+        .main__nav {
+          background-color: rgb(24 24 24 / 96%);
+        }
+      }
+
+      nav li a,
+      .events a.event {
+        color: var(--text);
+      }
+
+      .painting__dimension, .painting__medium, .painting__year {
+        color: #bdbdbd;
+      }
+
+      a,
+      nav li a:is(:hover, :focus, :active),
+      .events a.event:is(:hover, :focus, :active),
+      .painting-nav .painting-np:is(:hover, :focus, :active) {
+        color: var(--accent);
+      }
+
+      a:is(:hover, :focus, :active) {
+        color: #ffda85;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+    </style>
+  </head>
   <body {...bodyAttributes}>
     <Header html={header} />
     <slot />
