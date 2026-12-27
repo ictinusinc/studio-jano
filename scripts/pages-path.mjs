@@ -7,8 +7,8 @@ if (base && base !== '/') {
     const updated = html.replace(
       /(\s(?:href|src|poster|data-src|srcset|data-srcset)=["'])([^"']*)/gi,
       (attribute, prefix, value) => {
-        const paths = prefix.includes('srcset') ? /(^|,\s*)\/(?!\/)/g : /^\/(?!\/)/;
-        return prefix + value.replace(paths, (_, separator) => (separator ?? '') + base + '/');
+        const paths = prefix.includes('srcset') ? /(^|,\s*)\/(?!\/)/g : /(^)\/(?!\/)/;
+        return prefix + value.replace(paths, (_, separator) => separator + base + '/');
       }
     );
     await writeFile(file, updated);
