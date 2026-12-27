@@ -20,6 +20,22 @@ for (const page of pages) {
   titles.set(page.path, title || label);
 }
 
+const works = load(pages.find(page => page.path === '/').content)('.painting-thumb a')
+  .toArray().map(link => link.attribs.href);
+
+function setPaintingNavigation($, paintings, index, route) {
+  if (index < 0 || paintings.length < 2) return;
+  const nav = $('.painting-nav').empty();
+  for (const [offset, direction, arrow] of [[-1, 'next', '←'], [1, 'prev', '→']]) {
+    const neighbor = paintings[(index + offset + paintings.length) % paintings.length];
+    const label = titles.get(neighbor);
+    nav.append($('<a>').attr({
+      href: route(neighbor), rel: direction, class: 'painting-np painting-' + direction,
+      title: label, 'aria-label': label,
+    }).text(arrow));
+  }
+}
+
 async function optimize(src) {
   const input = 'dist' + decodeURIComponent(src);
   const { width, height } = await sharp(input).metadata();
@@ -48,20 +64,17 @@ for (const { path } of pages) {
   $('head').append($('<link rel="canonical">').attr('href', canonical));
   sitemap.push('<url><loc>' + canonical.replaceAll('&', '&amp;') + '</loc></url>');
   $('link[href*="fonts.googleapis.com"]').attr('href', (_, href) => href + '&display=swap');
-  $('link[href*="bundle.css"]').attr('href', (_, href) => href.split('?')[0] + '?v=2.9');
+  $('link[href*="bundle.css"]').attr('href', (_, href) => href.split('?')[0] + '?v=2.10');
   $('link[href*="fontawesome"], #global-styles-inline-css, script').remove();
-  $('body').append('<script src="/menu.js" defer></script>');
+  $('body').append('<script src="/menu.js?v=2" defer></script>');
   $('.hamburger').replaceWith('<button type="button" class="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><span class="bar1"></span><span class="bar2"></span><span class="bar3"></span></button>');
   $('nav.main__nav').attr('id', 'navigation');
   $('nav a[href="' + path + '"]').attr('aria-current', 'page');
   $('.logo img').attr('alt', 'Studio Jano');
   $('.mobile-nabar__logo').attr('alt', '');
-  $('.painting-nav a').each((_, el) => {
-    const link = $(el);
-    const label = link.attr('title') || titles.get(link.attr('href'));
-    link.attr('aria-label', label).attr('title', label)
-      .text(link.hasClass('painting-next') ? '←' : '→');
-  });
+  if (path.startsWith('/painting/')) {
+    setPaintingNavigation($, works, works.indexOf(path), painting => painting);
+  }
   $('.painting__image').attr('alt', name).attr('fetchpriority', 'high');
   for (const [index, el] of $('.painting-thumb img, .painting__image').toArray().entries()) {
     const img = $(el);
@@ -89,16 +102,7 @@ for (const { path } of pages.filter(page => page.path.startsWith('/theme/'))) {
   for (const [index, painting] of paintings.entries()) {
     gallery(links[index]).attr('href', route(painting));
     const $ = load(await readFile('dist' + painting + 'index.html', 'utf8'));
-    const nav = $('.painting-nav').empty();
-    for (const [offset, direction, arrow] of [[-1, 'next', '←'], [1, 'prev', '→']]) {
-      const neighbor = paintings[index + offset];
-      if (!neighbor) continue;
-      const label = titles.get(neighbor);
-      nav.append($('<a>').attr({
-        href: route(neighbor), rel: direction, class: 'painting-np painting-' + direction,
-        title: label, 'aria-label': label,
-      }).text(arrow));
-    }
+    setPaintingNavigation($, paintings, index, route);
     const directory = 'dist' + route(painting);
     await mkdir(directory, { recursive: true });
     await writeFile(directory + 'index.html', $.html());

@@ -82,51 +82,6 @@ nav ul{
     margin:0;
     padding:0
 }
-@keyframes navFadeIn{
-    from{
-        opacity:0
-    }
-    to{
-        opacity:1;
-        transform:scale(1)
-    }
-}
-nav li{
-    opacity:0;
-    animation-name:navFadeIn;
-    animation-duration:0s;
-    animation-fill-mode:forwards
-}
-nav li:nth-child(1){
-    animation-delay:.1s
-}
-nav li:nth-child(2){
-    animation-delay:.2s
-}
-nav li:nth-child(3){
-    animation-delay:.3s
-}
-nav li:nth-child(4){
-    animation-delay:.4s
-}
-nav li:nth-child(5){
-    animation-delay:.5s
-}
-nav li:nth-child(6){
-    animation-delay:.6s
-}
-nav li:nth-child(7){
-    animation-delay:.7s
-}
-nav li:nth-child(8){
-    animation-delay:.8s
-}
-nav li:nth-child(9){
-    animation-delay:.9s
-}
-nav li:nth-child(10){
-    animation-delay:1s
-}
 nav li a{
     display:inline-block;
     font-family:'Rubik', sans-serif;
@@ -513,7 +468,7 @@ nav li a:hover{
 }
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    nav li, .painting-thumb {
+    .painting-thumb {
         animation: none;
         opacity: 1;
     }

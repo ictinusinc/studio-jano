@@ -14,4 +14,13 @@ document.addEventListener('keydown', event => {
     toggleMenu(false);
     button.focus();
   }
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+  if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+      navigation.classList.contains('nav-show') || event.target.closest?.('input, textarea, select, [contenteditable]')) return;
+  const direction = event.key === 'ArrowLeft' ? 'next' : 'prev';
+  const link = document.querySelector('.painting-nav a[rel="' + direction + '"]');
+  if (link) {
+    event.preventDefault();
+    link.click();
+  }
 });
