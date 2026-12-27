@@ -64,7 +64,7 @@ for (const { path } of pages) {
   $('head').append($('<link rel="canonical">').attr('href', canonical));
   sitemap.push('<url><loc>' + canonical.replaceAll('&', '&amp;') + '</loc></url>');
   $('link[href*="fonts.googleapis.com"]').attr('href', (_, href) => href + '&display=swap');
-  $('link[href*="bundle.css"]').attr('href', (_, href) => href.split('?')[0] + '?v=2.10');
+  $('link[href*="bundle.css"]').attr('href', (_, href) => href.split('?')[0] + '?v=2.11');
   $('link[href*="fontawesome"], #global-styles-inline-css, script').remove();
   $('body').append('<script src="/menu.js?v=2" defer></script>');
   $('.hamburger').replaceWith('<button type="button" class="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><span class="bar1"></span><span class="bar2"></span><span class="bar3"></span></button>');
