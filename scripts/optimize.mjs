@@ -54,6 +54,12 @@ for (const page of pages) {
 const works = load(pages.find(page => page.path === '/').content)('.painting-thumb a')
   .toArray().map(link => link.attribs.href);
 
+function highlightThemes($) {
+  $('nav.main__nav a[href="/themes/"]')
+    .attr('aria-current', 'location')
+    .parent('li').addClass('current-menu-item');
+}
+
 function setPaintingNavigation($, paintings, index, route) {
   if (index < 0 || paintings.length < 2) return;
   const nav = $('.painting-nav').empty();
@@ -150,6 +156,7 @@ for (const { path } of pages) {
   $('.hamburger').replaceWith('<button type="button" class="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><span class="bar1"></span><span class="bar2"></span><span class="bar3"></span></button>');
   $('nav.main__nav').attr('id', 'navigation');
   $('nav a[href="' + path + '"]').attr('aria-current', 'page');
+  if (path.startsWith('/theme/')) highlightThemes($);
   $('.logo img').attr('alt', 'Studio Jano');
   $('.mobile-nabar__logo').attr('alt', '');
   if (path.startsWith('/painting/')) {
@@ -194,6 +201,7 @@ for (const { path } of pages.filter(page => page.path.startsWith('/theme/'))) {
   for (const [index, painting] of paintings.entries()) {
     gallery(links[index]).attr('href', route(painting));
     const $ = load(await readFile('dist' + painting + 'index.html', 'utf8'));
+    highlightThemes($);
     setPaintingNavigation($, paintings, index, route);
     const directory = 'dist' + route(painting);
     await mkdir(directory, { recursive: true });
