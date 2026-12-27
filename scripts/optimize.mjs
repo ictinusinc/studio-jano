@@ -78,3 +78,30 @@ for (const { path } of pages) {
   await writeFile(file, $.html());
 }
 await writeFile('dist/sitemap.xml', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + sitemap.join('\n') + '</urlset>');
+
+// Each gallery has its own sequence, including paintings shared by multiple themes.
+for (const { path } of pages.filter(page => page.path.startsWith('/theme/'))) {
+  const galleryFile = 'dist' + path + 'index.html';
+  const gallery = load(await readFile(galleryFile, 'utf8'));
+  const links = gallery('.painting-thumb a').toArray();
+  const paintings = links.map(link => gallery(link).attr('href'));
+  const route = painting => path + painting.slice(1);
+  for (const [index, painting] of paintings.entries()) {
+    gallery(links[index]).attr('href', route(painting));
+    const $ = load(await readFile('dist' + painting + 'index.html', 'utf8'));
+    const nav = $('.painting-nav').empty();
+    for (const [offset, direction, arrow] of [[-1, 'next', '←'], [1, 'prev', '→']]) {
+      const neighbor = paintings[index + offset];
+      if (!neighbor) continue;
+      const label = titles.get(neighbor);
+      nav.append($('<a>').attr({
+        href: route(neighbor), rel: direction, class: 'painting-np painting-' + direction,
+        title: label, 'aria-label': label,
+      }).text(arrow));
+    }
+    const directory = 'dist' + route(painting);
+    await mkdir(directory, { recursive: true });
+    await writeFile(directory + 'index.html', $.html());
+  }
+  await writeFile(galleryFile, gallery.html());
+}
