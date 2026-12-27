@@ -5,11 +5,17 @@
   "scripts": {
     "crawl": "node scripts/crawl.mjs",
     "dev": "astro dev",
-    "build": "astro build && node scripts/verify.mjs && node scripts/pages-path.mjs",
+    "build": "astro build && node scripts/optimize.mjs && node scripts/verify.mjs && node scripts/pages-path.mjs",
     "preview": "astro preview",
     "migrate": "npm run crawl && npm run build",
     "test": "node --test scripts/crawl.test.mjs"
   },
-  "engines": { "node": ">=22.12.0" },
-  "dependencies": { "astro": "^7.5.0", "cheerio": "^1.1.2" }
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "astro": "^7.5.0",
+    "cheerio": "^1.1.2",
+    "sharp": "0.35.6"
+  }
 }

@@ -475,4 +475,46 @@ nav li a:hover{
         max-width:200px
     }
 }
- 
+
+.hamburger {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+.hamburger span {
+    display: block;
+}
+@media (max-width: 767.98px) {
+    .main__nav:not(.nav-show) {
+        visibility: hidden;
+    }
+    .main__nav {
+        overflow-y: auto;
+    }
+    .painting-thumb {
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+}
+.painting-nav {
+    pointer-events: none;
+    z-index: 5;
+}
+.painting-nav .painting-np {
+    pointer-events: auto;
+    color: #555;
+    background: white;
+    min-width: 44px;
+    text-align: center;
+}
+.painting-thumb {
+    animation-delay: 0s !important;
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    nav li, .painting-thumb {
+        animation: none;
+        opacity: 1;
+    }
+}
