@@ -15,9 +15,16 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
     steps:
       - uses: actions/checkout@v7
+      - id: pages
+        uses: actions/configure-pages@v5
       - uses: withastro/action@v6
+        env:
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
         with:
           node-version: 24
 

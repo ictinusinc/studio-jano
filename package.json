@@ -5,7 +5,7 @@
   "scripts": {
     "crawl": "node scripts/crawl.mjs",
     "dev": "astro dev",
-    "build": "astro build && node scripts/verify.mjs",
+    "build": "astro build && node scripts/verify.mjs && node scripts/pages-path.mjs",
     "preview": "astro preview",
     "migrate": "npm run crawl && npm run build",
     "test": "node --test scripts/crawl.test.mjs"
