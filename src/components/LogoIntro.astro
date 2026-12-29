@@ -1,0 +1,54 @@
+<script is:inline data-logo-intro>
+  try {
+    const replay = sessionStorage.getItem('jano-replay');
+    sessionStorage.removeItem('jano-replay');
+    const refreshed = performance.getEntriesByType('navigation')[0]?.type === 'reload';
+    if (refreshed || !sessionStorage.getItem('jano-intro') || replay === location.pathname) {
+      sessionStorage.setItem('jano-intro', 'seen');
+      const root = document.documentElement;
+      root.classList.add('logo-intro');
+      const finish = () => root.classList.remove('logo-intro');
+      setTimeout(finish, 1250);
+      addEventListener('pagehide', finish, { once: true });
+    }
+    document.addEventListener('click', event => {
+      const logo = event.target.closest('a.logo');
+      if (logo && !event.defaultPrevented &&
+          !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+        sessionStorage.setItem('jano-replay', logo.pathname);
+      }
+    });
+  } catch {
+    // Storage unavailable: show the original logo immediately.
+  }
+</script>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <mask id="jano-reveal" maskUnits="objectBoundingBox" maskContentUnits="objectBoundingBox">
+      <g transform="scale(.001953125 .00273224)" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round">
+        <path pathLength="1" stroke-width="39" d="M74 159 Q164 136 270 66 L385 15"/>
+        <path pathLength="1" stroke-width="39" d="M168 135 Q147 192 151 260 Q149 311 8 348"/>
+        <path pathLength="1" stroke-width="36" d="M214 128 L178 289 M214 128 Q226 185 277 312 M195 231 L236 228"/>
+        <path pathLength="1" stroke-width="38" d="M275 116 Q292 147 307 300 M275 116 L362 289 M353 104 L364 317"/>
+        <path pathLength="1" stroke-width="34" d="M437 130 C411 145 382 178 399 222 S461 272 482 243 S499 170 461 154 L415 132 L438 131"/>
+      </g>
+    </mask>
+  </defs>
+</svg>
+<style is:inline>
+  .logo-intro .logo img, .menu-intro nav .logo img {
+    mask: url(#jano-reveal);
+  }
+  :is(.logo-intro, .menu-intro) #jano-reveal path {
+    stroke-dasharray: 1;
+    animation: reveal-stroke 300ms ease-out both;
+  }
+  #jano-reveal path:nth-child(2) { animation-delay: 180ms; }
+  #jano-reveal path:nth-child(3) { animation-delay: 360ms; }
+  #jano-reveal path:nth-child(4) { animation-delay: 560ms; }
+  #jano-reveal path:nth-child(5) { animation-delay: 780ms; }
+  @keyframes reveal-stroke {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+</style>

@@ -1,4 +1,5 @@
 ---
+import LogoIntro from "../components/LogoIntro.astro";
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 interface Props {
@@ -29,7 +30,7 @@ const { head, header, footer, htmlAttributes, bodyAttributes } = Astro.props;
       }
 
       .mobile-navbar {
-        background-color: rgb(24 24 24 / 95%);
+        background-color: rgb(24 24 24 / 82%);
       }
 
       .bar1, .bar2, .bar3 {
@@ -56,6 +57,7 @@ const { head, header, footer, htmlAttributes, bodyAttributes } = Astro.props;
       }
 
       a,
+      nav .language-switch:hover,
       nav li a:is(:hover, :focus, :active),
       .events a.event:is(:hover, :focus, :active),
       .painting-nav .painting-np:is(:hover, :focus, :active) {
@@ -73,6 +75,7 @@ const { head, header, footer, htmlAttributes, bodyAttributes } = Astro.props;
     </style>
   </head>
   <body {...bodyAttributes}>
+    <LogoIntro />
     <Header html={header} />
     <slot />
     <Footer html={footer} />

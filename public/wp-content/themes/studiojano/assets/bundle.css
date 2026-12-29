@@ -11,10 +11,11 @@ h1{
 .mobile-navbar{
     position:fixed;
     display:block;
-    background-color:rgba(255,255,255,0.8);
-    -webkit-backdrop-filter:blur(20px);
+    background-color:rgba(255,255,255,0.78);
+    -webkit-backdrop-filter:blur(10px);
+    backdrop-filter:blur(10px);
     width:100%;
-    height:60px;
+    height:66px;
     top:0;
     z-index:100;
     text-align:left
@@ -22,10 +23,7 @@ h1{
 .mobile-nabar__logo{
     height:40px;
     width:auto;
-    margin:10px
-}
-.mobile-nabar__logo.change{
-    opacity:0
+    margin:13px
 }
 .hamburger{
     position:relative;
@@ -34,7 +32,7 @@ h1{
     height:25px;
     width:25px;
     z-index:4;
-    margin:15px 15px 0 0
+    margin:18px 18px 0 0
 }
 .bar1,.bar2,.bar3{
     width:25px;
@@ -82,10 +80,16 @@ nav ul{
     margin:0;
     padding:0
 }
+nav li a, .theme-title {
+    font-size:24px;
+}
+.theme-title {
+    font-weight:400;
+}
 nav li a{
     display:inline-block;
+    border-bottom:3px solid transparent;
     font-family:'Rubik', sans-serif;
-    font-size:24px;
     font-weight:900;
     text-transform:uppercase;
     color:#333333;
@@ -102,14 +106,21 @@ nav .language-switch {
     min-height: 44px;
     color: inherit;
 }
-nav .language-switch:hover, nav .language-switch:focus-visible {
-    color: inherit;
-    text-decoration: underline;
+nav .language-switch:focus-visible {
+    outline: 2px solid currentColor;
+    text-decoration: none;
 }
 nav li.current-menu-item a{
-    border-bottom:3px solid #f8b304
+    position:relative
 }
-nav li a:hover{
+nav li.current-menu-item a::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 1px;
+    height: 3px;
+    background: #f8b304;
+}
+nav li a:hover, nav .language-switch:hover{
     color:#f8b304;
     text-decoration:none
 }
@@ -251,6 +262,13 @@ nav li a:hover{
     color:#f8b304;
     text-decoration:none
 }
+.events .themes-heading + a.event {
+    margin-top: 0;
+}
+.events .themes-heading ~ a.event {
+    border-left: none;
+    padding-left: 0;
+}
 .events a.event h2{
     font-weight:bold;
     font-size:20px;
@@ -319,11 +337,24 @@ nav li a:hover{
         margin:0 0 30px 0;
         padding:0
     }
-    nav li a{
+    nav li a, .theme-title {
         font-size:18px;
+    }
+    nav li a{
         font-weight:900;
         padding:5px 0
     }
+}
+@media (min-width: 768px) and (max-height: 520px) {
+    nav.main__nav { margin-top: 0; }
+    .navee {
+        top: 12px;
+        max-height: calc(100vh - 24px);
+        overflow-y: auto;
+    }
+    nav .logo img { width: 90px; margin-bottom: 8px; }
+    nav li a { margin: 2px 0; padding: 2px 0; }
+    nav .language-switch { margin-top: 4px; }
 }
 @media (min-width: 1200px) {
     .painting-details {
@@ -369,10 +400,18 @@ nav li a:hover{
 }
 .painting-nav .painting-np {
     pointer-events: auto;
+    text-decoration: none;
     color: #555;
     background: white;
     min-width: 44px;
     text-align: center;
+}
+.painting-nav .painting-np:hover {
+    text-decoration: none;
+}
+.painting-nav .painting-np:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
 }
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }

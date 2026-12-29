@@ -55,8 +55,11 @@ for (const page of pages) {
 const works = load(pages.find(page => page.path === '/').content)('.painting-thumb a')
   .toArray().map(link => link.attribs.href);
 
-function highlightThemes($) {
-  $('nav.main__nav a[href="/themes/"]')
+function highlightSection($, href) {
+  const menu = $('nav.main__nav .menu');
+  menu.find('a').removeAttr('aria-current');
+  menu.find('li').removeClass('current-menu-item');
+  menu.find('a[href="' + href + '"]')
     .attr('aria-current', 'location')
     .parent('li').addClass('current-menu-item');
 }
@@ -147,24 +150,27 @@ for (const { path } of pages) {
     url: origin + '/',
   } : null;
   $('link[href*="fonts.googleapis.com"]').attr('href', (_, href) => href + '&display=swap');
-  $('link[href*="bundle.css"]').attr('href', (_, href) => href.split('?')[0] + '?v=2.14');
-  $('link[href*="fontawesome"], #global-styles-inline-css, script').remove();
+  $('link[href*="bundle.css"]').attr('href', (_, href) => href.split('?')[0] + '?v=2.21');
+  $('link[href*="fontawesome"], #global-styles-inline-css, script:not([data-logo-intro])').remove();
   if (structuredData) {
     const json = JSON.stringify(structuredData).replaceAll('<', '\\u003c');
     $('head').append($('<script type="application/ld+json">').text(json));
   }
-  $('body').append('<script src="/menu.js?v=2" defer></script>');
+  $('body').append('<script src="/menu.js?v=4" defer></script>');
   $('.hamburger').replaceWith('<button type="button" class="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><span class="bar1"></span><span class="bar2"></span><span class="bar3"></span></button>');
   $('nav.main__nav').attr('id', 'navigation');
+  if (path === '/themes/') $('.content h1').addClass('sr-only themes-heading');
+  if (path.startsWith('/theme/')) $('.content h1').addClass('theme-title');
   // Use the Works grid on every page, including the copies generated for each theme.
   $('.main-container .content')
     .removeClass('offset-lg-2').addClass('offset-lg-1')
     .parent('.row').addClass('justify-content-center');
   $('nav a[href="' + path + '"]').attr('aria-current', 'page');
-  if (path.startsWith('/theme/')) highlightThemes($);
+  if (path.startsWith('/theme/')) highlightSection($, '/themes/');
   $('.logo img').attr('alt', 'Studio Jano');
-  $('.mobile-nabar__logo').attr('alt', '');
+  $('.mobile-nabar__logo').attr('alt', 'Studio Jano').wrap('<a href="/" class="logo"></a>');
   if (path.startsWith('/painting/')) {
+    highlightSection($, '/');
     setPaintingNavigation($, works, works.indexOf(path), painting => painting);
   }
   if (artwork) {
@@ -209,7 +215,7 @@ for (const { path } of pages.filter(page => page.path.startsWith('/theme/'))) {
   for (const [index, painting] of paintings.entries()) {
     gallery(links[index]).attr('href', route(painting));
     const $ = load(await readFile('dist' + painting + 'index.html', 'utf8'));
-    highlightThemes($);
+    highlightSection($, '/themes/');
     setPaintingNavigation($, paintings, index, route);
     const directory = 'dist' + route(painting);
     await mkdir(directory, { recursive: true });
