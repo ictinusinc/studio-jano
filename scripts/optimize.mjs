@@ -150,7 +150,7 @@ for (const { path } of pages) {
     url: origin + '/',
   } : null;
   $('link[href*="fonts.googleapis.com"]').attr('href', (_, href) => href + '&display=swap');
-  $('link[href*="bundle.css"]').attr('href', (_, href) => href.split('?')[0] + '?v=2.21');
+  $('link[href*="bundle.css"]').attr('href', (_, href) => href.split('?')[0] + '?v=2.22');
   $('link[href*="fontawesome"], #global-styles-inline-css, script:not([data-logo-intro])').remove();
   if (structuredData) {
     const json = JSON.stringify(structuredData).replaceAll('<', '\\u003c');

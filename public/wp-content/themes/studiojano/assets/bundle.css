@@ -374,10 +374,21 @@ nav li a:hover, nav .language-switch:hover{
 }
 
 .hamburger {
+    -webkit-tap-highlight-color: transparent;
     padding: 0;
     border: 0;
     background: transparent;
     cursor: pointer;
+}
+.hamburger:focus:not(:focus-visible) {
+    outline: none;
+}
+.hamburger:focus-visible {
+    outline: 2px solid #333;
+    outline-offset: 4px;
+}
+@media (prefers-color-scheme: dark) {
+    .hamburger:focus-visible { outline-color: #ffc247; }
 }
 .hamburger span {
     display: block;
